@@ -104,13 +104,165 @@ h1 {
   stroke-width: 1;
 }
 
-.qr figcaption {
-  max-width: 28ch;
-  margin: 0;
+.poem-open,
+.poem-close {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(232, 227, 215, 0.18);
+  border-radius: 50%;
+  appearance: none;
+  background: transparent;
   color: var(--dim);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.poem-open {
+  margin: 24px auto 0;
+}
+
+.poem-open span::before,
+.poem-open span::after,
+.poem-close span::before,
+.poem-close span::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 1px;
+  content: "";
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.poem-open span::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.poem-close span::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.poem-close span::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.poem-open:hover,
+.poem-open:focus-visible,
+.poem-close:hover,
+.poem-close:focus-visible {
+  border-color: rgba(232, 227, 215, 0.5);
+  color: var(--ink);
+  outline: none;
+}
+
+.poem-open:hover {
+  transform: rotate(90deg);
+}
+
+.poem-popover {
+  width: min(calc(100% - 32px), 780px);
+  max-height: calc(100svh - 40px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(232, 227, 215, 0.14);
+  border-radius: 4px;
+  background: rgba(7, 7, 8, 0.92);
+  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.72);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease,
+    overlay 260ms allow-discrete,
+    display 260ms allow-discrete;
+  scrollbar-color: rgba(232, 227, 215, 0.28) transparent;
+}
+
+.poem-popover:popover-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.poem-popover::backdrop {
+  background: rgba(0, 0, 0, 0.74);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition:
+    opacity 260ms ease,
+    overlay 260ms allow-discrete,
+    display 260ms allow-discrete;
+}
+
+.poem-popover:popover-open::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .poem-popover:popover-open {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  .poem-popover:popover-open::backdrop {
+    opacity: 0;
+  }
+}
+
+.poem-close {
+  position: sticky;
+  z-index: 1;
+  top: 18px;
+  margin: 18px 18px 0 auto;
+  background: rgba(7, 7, 8, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.poem {
+  max-width: 58ch;
+  margin: -16px auto 0;
+  padding: 30px 52px 64px;
+  text-align: center;
+}
+
+.poem p {
+  margin: 0;
+  color: #aaa69d;
+  font-size: 1rem;
+  line-height: 1.82;
+  text-wrap: pretty;
+}
+
+.poem p + p {
+  margin-top: 2.15em;
+}
+
+.poem .poem-opening {
+  margin-bottom: 3.25em;
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.poem-lines span {
+  display: block;
+}
+
+.poem .poem-ending {
+  margin-top: 3.5em;
+  padding-top: 2.5em;
+  border-top: 1px solid rgba(232, 227, 215, 0.13);
+  color: var(--ink);
+  font-size: 1.14rem;
+  line-height: 1.7;
+  text-wrap: balance;
 }
 
 @media (max-width: 520px) {
@@ -124,5 +276,37 @@ h1 {
 
   .dates {
     flex-wrap: wrap;
+  }
+
+  .poem-popover {
+    width: calc(100% - 20px);
+    max-height: calc(100svh - 20px);
+  }
+
+  .poem {
+    padding: 18px 22px 48px;
+  }
+
+  .poem p {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .poem .poem-opening {
+    margin-bottom: 2.5em;
+    font-size: 1.3rem;
+  }
+
+  .poem .poem-ending {
+    font-size: 1.02rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poem-open,
+  .poem-close,
+  .poem-popover,
+  .poem-popover::backdrop {
+    transition: none;
   }
 }
