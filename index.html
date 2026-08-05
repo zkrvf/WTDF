@@ -14,9 +14,10 @@
     <meta name="twitter:description" content="10.10.2011 - 29.06.2026. What They Died For.">
     <link rel="canonical" href="https://zkrvf.github.io/WTDF/">
     <title>Jacob | 10.10.2011 - 29.06.2026</title>
-    <link rel="stylesheet" href="styles.css?v=20260721">
+    <link rel="stylesheet" href="styles.css?v=20260804">
   </head>
   <body>
+    <pre class="jacob-background" aria-hidden="true"></pre>
     <main class="memorial" aria-labelledby="name">
       <section class="stone">
         <p class="whisper">What They Died For</p>
@@ -96,5 +97,19 @@
 </p>
       </article>
     </div>
+
+    <script>
+      fetch("jacob.txt")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Unable to load jacob.txt: ${response.status}`);
+          }
+          return response.text();
+        })
+        .then((text) => {
+          document.querySelector(".jacob-background").textContent = text.trimEnd();
+        })
+        .catch((error) => console.error(error));
+    </script>
   </body>
 </html>

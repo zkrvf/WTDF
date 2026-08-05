@@ -24,6 +24,29 @@ body {
   font-family: Georgia, "Times New Roman", serif;
 }
 
+
+.jacob-background {
+  position: fixed;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  color: var(--ink);
+  font-family: "DejaVu Sans Mono", "Noto Sans Mono", ui-monospace, monospace;
+  font-size: min(1.12vw, 2.15vh);
+  line-height: 1;
+  white-space: pre;
+  opacity: 0.1;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(-50%, -50%) scaleX(0.82);
+}
+
+.memorial {
+  position: relative;
+  z-index: 1;
+}
+
 body::before {
   position: fixed;
   inset: 0;
