@@ -45,6 +45,10 @@ body {
 .memorial {
   position: relative;
   z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
 }
 
 body::before {
@@ -60,15 +64,15 @@ body::before {
   opacity: 0.22;
 }
 
-.memorial {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 32px;
-}
-
 .stone {
   width: min(100%, 720px);
+  text-align: center;
+}
+
+.memorial-footer {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 32px;
   text-align: center;
 }
 
@@ -79,6 +83,26 @@ h1 {
   line-height: 0.9;
   letter-spacing: 0;
   text-shadow: 0 0 42px rgba(232, 227, 215, 0.12);
+}
+
+.letter-trigger {
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+
+.letter-trigger:hover,
+.letter-trigger:focus-visible {
+  color: #fffdf5;
+  outline: 1px solid rgba(232, 227, 215, 0.3);
+  outline-offset: 8px;
 }
 
 .whisper {
@@ -127,7 +151,47 @@ h1 {
   stroke-width: 1;
 }
 
-.poem-open,
+.qr-popover {
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  padding: 16px;
+  border: 1px solid rgba(232, 227, 215, 0.18);
+  border-radius: 4px;
+  background: rgba(7, 7, 8, 0.94);
+  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.qr-popover:popover-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.qr-popover::backdrop {
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(10px);
+}
+
+.qr-popover .qr {
+  margin: 0;
+}
+
+@starting-style {
+  .qr-popover:popover-open {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
 .poem-close {
   position: relative;
   width: 34px;
@@ -144,12 +208,6 @@ h1 {
   transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
-.poem-open {
-  margin: 24px auto 0;
-}
-
-.poem-open span::before,
-.poem-open span::after,
 .poem-close span::before,
 .poem-close span::after {
   position: absolute;
@@ -162,10 +220,6 @@ h1 {
   transform: translate(-50%, -50%);
 }
 
-.poem-open span::after {
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-
 .poem-close span::before {
   transform: translate(-50%, -50%) rotate(45deg);
 }
@@ -174,17 +228,11 @@ h1 {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-.poem-open:hover,
-.poem-open:focus-visible,
 .poem-close:hover,
 .poem-close:focus-visible {
   border-color: rgba(232, 227, 215, 0.5);
   color: var(--ink);
   outline: none;
-}
-
-.poem-open:hover {
-  transform: rotate(90deg);
 }
 
 .poem-popover {
@@ -326,7 +374,6 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .poem-open,
   .poem-close,
   .poem-popover,
   .poem-popover::backdrop {
